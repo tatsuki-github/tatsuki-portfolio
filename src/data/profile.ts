@@ -4,9 +4,17 @@ export interface ProjectItem {
   category: 'Work Experience' | 'Personal / OSS';
   period: string;
   summary: string;
+  challenge: string;
+  solution: string;
   highlights: string[];
   techStack: string[];
   metrics?: string;
+}
+
+export interface PhilosophyItem {
+  title: string;
+  subtitle: string;
+  description: string;
 }
 
 export interface CertificationItem {
@@ -46,10 +54,14 @@ export const PROFILE = {
       period: '2023.04 - 現在',
       summary:
         'R&D戦略チームにて、Azure OpenAI / RAG を活用した業務チャットボットの設計・実装・プロンプト改善・保守自動化を一貫して担当。',
+      challenge:
+        'ドキュメント形式の違いによる検索精度のばらつきと、問い合わせ・障害切り分け・定型保守の属人化が課題。',
+      solution:
+        '文書構造に応じたチャンク分割・ハイブリッド検索のチューニングに加え、定型保守フローの自動化プランを構築し運用負荷を削減。',
       highlights: [
-        '検索精度改善（チャンク分割見直し・ハイブリッド検索・プロンプト評価）と運用自動化を推進',
+        '検索精度改善（チャンク設計・プロンプト評価）と保守運用自動化を主導',
         'Backlog 305件の課題のうち304件を完遂し、継続的な機能改善と障害対応を実現',
-        '障害切り分けや定型保守の自動化プランを構築し、運用負荷を削減',
+        '仕様変更や問い合わせ対応をドキュメント化し、チーム全体の再現性を向上',
       ],
       techStack: ['TypeScript', 'Python', 'Azure OpenAI', 'RAG', 'Azure'],
       metrics: '担当課題 304 / 305件 完了',
@@ -61,19 +73,49 @@ export const PROFILE = {
       period: '2025 - 現在',
       summary:
         'Model Context Protocol (MCP) を用いて、ウェアラブル端末のトレーニングデータ・睡眠・HRV指標をAIエージェントから直接分析・参照できるカスタムMCPサーバー群を構築。',
+      challenge:
+        '複数エンドポイントに分散した生データをそのまま渡すと、AIエージェントのコンテキスト消費や誤解釈が発生しやすい。',
+      solution:
+        'Cloudflare Workers 上に用途別（睡眠・HRV・Body Battery・アクティビティ等）の19ツールを型安全に整理し、LLMが扱いやすい粒度に統合。',
       highlights: [
-        'Cloudflare Workers 上でリモートMCPサーバーとして稼働し、日常的な分析ワークフローに統合',
-        'APIレスポンスの型安全なラップと、AIが誤解釈しにくい粒度でのツール設計を実施',
+        'リモートMCPサーバーとして常時稼働させ、日常的な分析ワークフローに統合',
+        '入出力スキーマを明確化し、AIによるツール呼び出しの安定性を担保',
         '自身のランニング・コーチング活動のデータ分析基盤として実運用中',
       ],
       techStack: ['TypeScript', 'MCP', 'Cloudflare Workers', 'REST API'],
       metrics: '実運用中・19ツール提供',
     },
   ] satisfies ProjectItem[],
+  philosophy: [
+    {
+      title: '課題起点の AI 実装',
+      subtitle: 'User-First Engineering',
+      description:
+        '「生成AIを使うこと」を目的にせず、業務ボトルネックから逆算して RAG・MCP・自動化の最適な技術構成を選定します。',
+    },
+    {
+      title: '運用に耐える品質担保',
+      subtitle: 'Production Readiness',
+      description:
+        'PoC で終わらせず、型安全・境界バリデーション・テスト・保守自動化まで見据えて「本番で動き続けるコード」を書きます。',
+    },
+    {
+      title: '非同期・ドキュメント駆動で自走',
+      subtitle: 'Async Ownership',
+      description:
+        'フルリモート環境でも設計判断や検証結果をドキュメント化し、先回りで課題を完了までやり切る開発スタイルを徹底しています。',
+    },
+  ] satisfies PhilosophyItem[],
   skills: [
     {
       category: 'AI / LLM・エージェント',
-      items: ['RAGアーキテクチャ設計', 'Azure OpenAI', 'Model Context Protocol (MCP)', 'プロンプト評価・検証', 'Zod Structured Outputs'],
+      items: [
+        'RAGアーキテクチャ設計',
+        'Azure OpenAI',
+        'Model Context Protocol (MCP)',
+        'プロンプト評価・検証',
+        'Zod Structured Outputs',
+      ],
     },
     {
       category: 'フロントエンド・バックエンド',
@@ -81,7 +123,13 @@ export const PROFILE = {
     },
     {
       category: 'クラウド・インフラ・運用',
-      items: ['Microsoft Azure', 'AWS', 'Cloudflare Workers', 'GitHub Actions (CI/CD)', 'ドキュメント駆動開発'],
+      items: [
+        'Microsoft Azure',
+        'AWS',
+        'Cloudflare Workers',
+        'GitHub Actions (CI/CD)',
+        'ドキュメント駆動開発',
+      ],
     },
   ] satisfies SkillGroup[],
   certifications: [

@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Clock,
   Code2,
+  Compass,
   ExternalLink,
   Heart,
   MapPin,
@@ -106,6 +107,18 @@ export default async function PortfolioHomePage() {
                 <h3 className="mt-3 text-lg font-bold text-slate-900">{project.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{project.summary}</p>
 
+                {/* 課題と技術的アプローチ */}
+                <div className="mt-4 space-y-2 rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-xs leading-relaxed">
+                  <div>
+                    <span className="font-bold text-slate-700">課題：</span>
+                    <span className="text-slate-600">{project.challenge}</span>
+                  </div>
+                  <div>
+                    <span className="font-bold text-blue-700">技術的工夫：</span>
+                    <span className="text-slate-700">{project.solution}</span>
+                  </div>
+                </div>
+
                 <ul className="mt-4 space-y-2">
                   {project.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2 text-sm text-slate-700">
@@ -138,7 +151,30 @@ export default async function PortfolioHomePage() {
         </div>
       </section>
 
-      {/* 3. Qiita Technical Writing */}
+      {/* 3. Engineering Philosophy */}
+      <section id="philosophy" className="space-y-6">
+        <div className="flex items-center gap-2">
+          <Compass className="h-5 w-5 text-blue-600" />
+          <h2 className="text-xl font-bold text-slate-900">開発スタンス（Engineering Philosophy）</h2>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-3">
+          {PROFILE.philosophy.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            >
+              <p className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
+                {item.subtitle}
+              </p>
+              <h3 className="mt-1 text-base font-bold text-slate-900">{item.title}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. Qiita Technical Writing */}
       <section id="writing" className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -206,7 +242,7 @@ export default async function PortfolioHomePage() {
         </div>
       </section>
 
-      {/* 4. Skills & Certifications */}
+      {/* 5. Skills & Certifications */}
       <section id="skills" className="grid gap-6 md:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex items-center gap-2">
@@ -258,7 +294,7 @@ export default async function PortfolioHomePage() {
         </div>
       </section>
 
-      {/* 5. Work Style & Availability */}
+      {/* 6. Work Style & Availability */}
       <section
         id="workstyle"
         className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50/80 to-white p-6 shadow-sm sm:p-8"

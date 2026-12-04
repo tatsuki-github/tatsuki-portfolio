@@ -35,6 +35,9 @@ export default function RootLayout({
               <a href="#projects" className="transition hover:text-blue-600">
                 開発実績
               </a>
+              <a href="#philosophy" className="transition hover:text-blue-600">
+                開発スタンス
+              </a>
               <a href="#writing" className="transition hover:text-blue-600">
                 Qiita記事
               </a>
