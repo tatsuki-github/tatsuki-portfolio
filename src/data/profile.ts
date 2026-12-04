@@ -31,7 +31,7 @@ export interface SkillGroup {
 
 export const PROFILE = {
   name: 'Tatsuki Tsuchiyama',
-  nameJa: '土山 達輝',
+  nameJa: '土山 竜輝',
   role: 'AI Application & Cloud Engineer',
   location: '熊本県（フルリモート希望）',
   headline: '生成AI（RAG・MCP）の設計・実装から運用自動化まで一気通貫でやり切るエンジニア',
