@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FALLBACK_QIITA_ARTICLES, fetchQiitaShowcase } from './qiita';
+import { FALLBACK_QIITA_ARTICLES, fetchQiitaShowcase, type QiitaFetcher } from './qiita';
 
 describe('fetchQiitaShowcase', () => {
   it('正常レスポンス時にいいね順と最新順で最大3件ずつ返す', async () => {
@@ -39,7 +39,7 @@ describe('fetchQiitaShowcase', () => {
       },
     ];
 
-    const mockFetcher: typeof fetch = async () =>
+    const mockFetcher: QiitaFetcher = async () =>
       new Response(JSON.stringify(mockItems), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
@@ -53,7 +53,7 @@ describe('fetchQiitaShowcase', () => {
   });
 
   it('APIエラー時はフォールバック記事を返す', async () => {
-    const mockFetcher: typeof fetch = async () =>
+    const mockFetcher: QiitaFetcher = async () =>
       new Response('Internal Server Error', { status: 500 });
 
     const result = await fetchQiitaShowcase('tatsuki-tsuchiyama', mockFetcher);
@@ -64,7 +64,7 @@ describe('fetchQiitaShowcase', () => {
   });
 
   it('スキーマ不正なレスポンス時はZodで弾きフォールバックを返す', async () => {
-    const mockFetcher: typeof fetch = async () =>
+    const mockFetcher: QiitaFetcher = async () =>
       new Response(JSON.stringify([{ invalid: true }]), { status: 200 });
 
     const result = await fetchQiitaShowcase('tatsuki-tsuchiyama', mockFetcher);

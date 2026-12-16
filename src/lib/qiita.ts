@@ -44,9 +44,14 @@ export interface QiitaShowcaseData {
   source: 'api' | 'fallback';
 }
 
+export type QiitaFetcher = (
+  input: RequestInfo | URL,
+  init?: RequestInit
+) => Promise<Response>;
+
 export async function fetchQiitaShowcase(
   username = 'tatsuki-tsuchiyama',
-  fetcher: typeof fetch = fetch
+  fetcher: QiitaFetcher = fetch
 ): Promise<QiitaShowcaseData> {
   try {
     const controller = new AbortController();
