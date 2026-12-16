@@ -19,7 +19,7 @@ export interface PhilosophyItem {
 
 export interface CertificationItem {
   name: string;
-  provider: 'Microsoft Azure' | 'AWS';
+  provider: 'AWS' | 'Microsoft Azure' | '日本英語検定協会';
   validUntil: string;
   note?: string;
 }
@@ -32,58 +32,216 @@ export interface SkillGroup {
 export const PROFILE = {
   name: 'Tatsuki Tsuchiyama',
   nameJa: '土山 竜輝',
-  role: 'AI Application & Cloud Engineer',
-  location: '熊本県（フルリモート希望）',
-  headline: '生成AI（RAG・MCP）の設計・実装から運用自動化まで一気通貫でやり切るエンジニア',
+  role: 'Full-Stack & AI Application Engineer',
+  location: '熊本県玉名市（フルリモート希望）',
+  headline: 'AI駆動開発の実装スピードと、認証・課金・非同期基盤の堅牢さを両立するエンジニア',
   subHeadline:
-    'R&D部門にて社内・顧客向け生成AIシステム（RAGチャットボット・保守自動化）をリード。個人ではカスタムMCPサーバーや技術検証を継続的に開発・発信しています。',
+    'R&D戦略チームにて法人向け生成AI SaaS「ナレコムAI Chatbot」（約300ユーザー規模）の立ち上げからGraph RAG・マルチモーダル検索・マルチテナント認証認可・自動請求までを一貫して推進。個人ではGCP + Terraformによる自律型Issue修正CI/CDやOAuth 2.0対応Remote MCP基盤を本番運用しています。',
   links: {
     github: 'https://github.com/tatsuki-github',
     qiita: 'https://qiita.com/tatsuki-tsuchiyama',
   },
   stats: [
-    { label: '実務課題完了数 (Backlog)', value: '328件', detail: '6プロジェクト累計' },
-    { label: 'Qiita 技術記事', value: '59本+', detail: '570 Contributions / 最多238いいね' },
-    { label: 'クラウド・AI資格', value: '4資格', detail: 'AWS ML / Azure Architect・AI' },
+    {
+      label: '実務課題完了数 (Backlog)',
+      value: '328件',
+      detail: '担当338件中（Chatbot 304 / 305件完了）',
+    },
+    {
+      label: 'Qiita 技術記事',
+      value: '59本+',
+      detail: '570 Contributions / 最多238いいね',
+    },
+    {
+      label: 'クラウド・AI資格',
+      value: '3資格',
+      detail: 'AWS ML / Azure Architect・Admin（＋英検2級）',
+    },
   ],
   projects: [
     {
-      id: 'rag-chatbot',
-      title: 'エンタープライズ向け 生成AI・RAGチャットボット開発',
+      id: 'saas-chatbot',
+      title: '法人向け生成AI SaaS「ナレコムAI Chatbot」の設計・継続開発',
       category: 'Work Experience',
-      period: '2023.04 - 現在',
+      period: '2024.07 - 現在',
       summary:
-        'R&D戦略チームにて、Azure OpenAI / RAG を活用した業務チャットボットの設計・実装・プロンプト改善・保守自動化を一貫して担当。',
+        '約300ユーザー規模の法人向け生成AI SaaSの立ち上げから本番運用・機能拡充までを主力メンバーとして一貫担当。チャットUI、複数LLM比較、社内文書RAG、簡易AIエージェントを提供。',
       challenge:
-        'ドキュメント形式の違いによる検索精度のばらつきと、問い合わせ・障害切り分け・定型保守の属人化が課題。',
+        'モデル固有の仕様差による出力途切れ、会話履歴増加に伴う初期表示遅延、AWSとAzureを跨ぐ運用の煩雑化、DAST診断に基づくセキュリティ強化が課題。',
       solution:
-        '文書構造に応じたチャンク分割・ハイブリッド検索のチューニングに加え、定型保守フローの自動化プランを構築し運用負荷を削減。',
+        'Claude 4系の通常／思考モード別のmax_tokens上限分離修正、会話履歴の段階読み込みによる高速化、AWS（Amplify/Cognito）からAzureへの基盤統合と自動障害通知・障害バナーを整備。',
       highlights: [
-        '検索精度改善（チャンク設計・プロンプト評価）と保守運用自動化を主導',
-        'Backlog 305件の課題のうち304件を完遂し、継続的な機能改善と障害対応を実現',
-        '仕様変更や問い合わせ対応をドキュメント化し、チーム全体の再現性を向上',
+        'Backlog 305件の課題のうち304件を完遂し、法人顧客が安全に継続利用できる主力SaaSへ成長',
+        'Azure OpenAI（Responses API移行）とAmazon Bedrock（Claude / Llama / Nova）のマルチモデル連携を実装',
+        'SSEストリーミング、回答再生成と評価保持、Backlog連携問い合わせダッシュボードを一貫開発',
       ],
-      techStack: ['TypeScript', 'Python', 'Azure OpenAI', 'RAG', 'Azure'],
+      techStack: [
+        'TypeScript',
+        'React',
+        'Next.js',
+        'Node.js',
+        'Express',
+        'Azure OpenAI',
+        'Amazon Bedrock',
+        'Azure',
+      ],
       metrics: '担当課題 304 / 305件 完了',
     },
     {
-      id: 'garmin-mcp',
-      title: 'Garmin Connect & Runner DB カスタム MCP サーバー',
+      id: 'graph-multimodal-rag',
+      title: 'Graph RAG・マルチモーダル検索基盤の設計・実装',
+      category: 'Work Experience',
+      period: '2025.07 - 現在',
+      summary:
+        'チャット履歴や社内文書を構造化・可視化するナレッジグラフ／Graph RAG基盤と、PDF内画像・PPTX図表を網羅するマルチモーダルRAG非同期取り込み基盤を構築。',
+      challenge:
+        '画像のみのスライドが検索から漏れる課題に加え、大量データからの関係性一括抽出によるホストタイムアウトや二重実行、有効化前のコスト予測困難性が課題。',
+      solution:
+        'Durable Functionsによる単一起動制御・ワークスペース単位の並列処理分割、「抽出・一時保存・料金計算」の責務分離、有効化前の「初回実行コスト自動試算」UIとQueue並列制御を実装。',
+      highlights: [
+        '長時間抽出によるタイムアウトを根本解消し、スループットと定期稼働の安定性を向上',
+        '管理画面でのクラスタ図解表示、参照原本ダウンロード索引、グループ横断検索を実現',
+        '抽出失敗時の代替処理、原本保持、監査ログ・利用料金記録まで異常系を含め整備',
+      ],
+      techStack: [
+        'TypeScript',
+        'Python',
+        'Azure Durable Functions',
+        'Queue / Blob Storage',
+        'Cosmos DB',
+        'FAISS',
+        'Bedrock Nova',
+      ],
+      metrics: 'タイムアウト解消・横断検索確立',
+    },
+    {
+      id: 'auth-billing-automation',
+      title: 'マルチテナント認証認可・月次自動請求・クラウド監視自動化',
+      category: 'Work Experience',
+      period: '2023.04 - 現在',
+      summary:
+        'Entra External ID / SAML SSOによるマルチテナント認証認可、毎月3日の請求データ自動確定基盤、Playwright E2E、およびマルチクラウド監視一次対応自動化「自動監視保守プラン」を開発。',
+      challenge:
+        '複数企業が同居する環境での厳格なテナント境界防御、課金対象ユーザー定義のブレによる集計ズレ、24時間365日の監視一次対応における属人化と重複起票が課題。',
+      solution:
+        'CIAM Native Auth API移行とSAMLセッション再生成・RelayState検証・全APIでのテナントID必須化、Timer+Queue自動請求確定バッチ、Pythonによる静観ロジック・Backlog重複抑止を実装。',
+      highlights: [
+        '全バックエンドAPI窓口での許可操作定義とテナント境界防御により安全なマルチテナント運用を確立',
+        '課金対象アクティブユーザー定義をシステム全体で統一し、経理向けCSV/Excel出力と自動確定を実現',
+        'AWS・Azure・GCP監視メールの解析から正常/異常判定、通知、Backlog起票・可視化までを自動化',
+      ],
+      techStack: [
+        'TypeScript',
+        'Python',
+        'Next.js',
+        'Entra External ID',
+        'SAML SSO',
+        'Playwright',
+        'Vitest',
+        'Backlog API',
+      ],
+      metrics: '全体Backlog 328 / 338件 完了',
+    },
+    {
+      id: 'autonomous-cicd',
+      title: '自律型 GitHub Issue 修正・自己修復 CI/CD 基盤',
+      category: 'Personal / OSS',
+      period: '2026 - 現在',
+      summary:
+        '起票されたGitHub IssueをClaude Codeヘッドレス実行で毎時自動解析・修正し、PR作成から検証・本番反映までを行う自律型パイプラインをGCP＋Terraformで構築・運用。',
+      challenge:
+        'AIエージェントによる自律修正における二重実行、プロンプトインジェクション、機密ファイル改変や本番デグレードのリスク制御が必要。',
+      solution:
+        'Firestoreトランザクション排他ロック（TTL 15分）、Issue本文の隔離・サニタイズ、差分ガードによる機密パス変更禁止、本番スモークテスト失敗時の自動Revert PRを実装。',
+      highlights: [
+        'Cloud Scheduler / Cloud Run Jobs / Secret Manager / Cloud Monitoring を Terraform でコード化',
+        '試行回数上限時の自動ラベル付与や変更規模制限により安全な自律修正を実現',
+        '計画・実装・IaC・セキュリティ境界設計まで単独で完遂し本番稼働中',
+      ],
+      techStack: [
+        'Claude Code',
+        'Terraform',
+        'Cloud Run Jobs',
+        'Cloud Scheduler',
+        'Firestore',
+        'Secret Manager',
+        'GitHub Actions',
+      ],
+      metrics: 'GCP + Terraform 本番稼働中',
+    },
+    {
+      id: 'garmin-athletics-mcp',
+      title: 'Garmin Connect & 陸上リザルト カスタム MCP サーバー群',
       category: 'Personal / OSS',
       period: '2025 - 現在',
       summary:
-        'Model Context Protocol (MCP) を用いて、ウェアラブル端末のトレーニングデータ・睡眠・HRV指標をAIエージェントから直接分析・参照できるカスタムMCPサーバー群を構築。',
+        'Model Context Protocol (MCP) を用いて、ウェアラブル端末のトレーニング履歴・睡眠・HRV・Body Batteryや陸上競技リザルトデータをAIエージェントから直接分析できるMCPサーバー群を構築。',
       challenge:
         '複数エンドポイントに分散した生データをそのまま渡すと、AIエージェントのコンテキスト消費や誤解釈が発生しやすい。',
       solution:
-        'Cloudflare Workers 上に用途別（睡眠・HRV・Body Battery・アクティビティ等）の19ツールを型安全に整理し、LLMが扱いやすい粒度に統合。',
+        'Cloudflare Workers上に用途別19ツールを型安全に整理し、入出力スキーマを明確化してLLMが扱いやすい粒度に統合。',
       highlights: [
-        'リモートMCPサーバーとして常時稼働させ、日常的な分析ワークフローに統合',
+        'リモートMCPサーバーとして常時稼働させ、日常のランニング分析・指導ワークフローに統合',
         '入出力スキーマを明確化し、AIによるツール呼び出しの安定性を担保',
-        '自身のランニング・コーチング活動のデータ分析基盤として実運用中',
+        '地域の駅伝・陸上競技指導におけるデータ活用基盤として実運用中',
       ],
-      techStack: ['TypeScript', 'MCP', 'Cloudflare Workers', 'REST API'],
+      techStack: ['TypeScript', 'MCP', 'Cloudflare Workers', 'Zod', 'REST API'],
       metrics: '実運用中・19ツール提供',
+    },
+    {
+      id: 'ekiden-gap',
+      title: 'リアルタイム駅伝・陸上タイム計測 Web アプリ',
+      category: 'Personal / OSS',
+      period: '2026 - 現在',
+      summary:
+        '複数観測者による同時計測・リアルタイムタイム差共有、動画取り込み、Stripe決済連携を備えた陸上競技・駅伝指導向けWebアプリケーション。',
+      challenge:
+        '指導現場の通信切断時における未送信記録の消失や、複数端末での二重登録・取り消し時のデータ競合。',
+      solution:
+        'Supabase Realtimeによる差秒同期に加え、未送信記録保持・オフライン再接続時同期・作成処理の冪等性とVitest / Playwright自動テストを実装。',
+      highlights: [
+        '業務外領域でユーザー課題を特定し、設計・決済（Stripe）・テスト・運用まで単独で0→1開発',
+        '複数観測者の識別とRealtime同期により現場でのタイム差共有を効率化',
+        '単体・E2Eテストを整備し継続的な機能改善に耐える品質を担保',
+      ],
+      techStack: [
+        'Next.js',
+        'React',
+        'TypeScript',
+        'Supabase Realtime',
+        'PostgreSQL',
+        'Stripe',
+        'Playwright',
+      ],
+      metrics: '実サービス運用・E2Eテスト完備',
+    },
+    {
+      id: 'emdash-remote-mcp',
+      title: 'CMS刷新＆OAuth 2.0対応 Remote MCP 基盤',
+      category: 'Personal / OSS',
+      period: '2026 - 現在',
+      summary:
+        'ランニング情報サイト「福岡ランナーズ基地」をAstro＋EmDash＋Cloudflare構成へ無停止移行し、AIエージェントから安全に記事作成・公開できるRemote MCP基盤を構築。',
+      challenge:
+        '既存96記事・固定9ページ・画像等302点の欠損なき移行と、外部AIエージェントからの安全な認証および同時編集競合の防止。',
+      solution:
+        '本文・メタデータ・画像ハッシュ自動照合スクリプトによる完全移行と、PKCE対応Remote MCPエンドポイントおよび楽観的排他制御を実装。',
+      highlights: [
+        '既存構成からSupabaseを経てAstro・EmDash・Cloudflare（Workers / D1 / R2）へ刷新',
+        'OAuth 2.0（PKCE）対応によりAIエージェントとセキュアに連携',
+        '玉名市陸上競技協会サイトのEmDash + Cloudflare Workers移行設計も推進中',
+      ],
+      techStack: [
+        'Astro',
+        'EmDash',
+        'TypeScript',
+        'Cloudflare Workers',
+        'D1',
+        'R2',
+        'OAuth 2.0 (PKCE)',
+        'MCP',
+      ],
+      metrics: '記事96件・画像302点 無停止移行',
     },
   ] satisfies ProjectItem[],
   philosophy: [
@@ -91,50 +249,61 @@ export const PROFILE = {
       title: '課題起点の AI 実装',
       subtitle: 'User-First Engineering',
       description:
-        '「生成AIを使うこと」を目的にせず、業務ボトルネックから逆算して RAG・MCP・自動化の最適な技術構成を選定します。',
+        '「生成AIを使うこと」を目的にせず、業務や現場のボトルネックから逆算して RAG・Graph RAG・MCP・自動化の最適な技術構成を選定します。',
     },
     {
-      title: '運用に耐える品質担保',
-      subtitle: 'Production Readiness',
+      title: 'AI駆動開発 × 堅牢な仕組み化',
+      subtitle: 'AI Speed & Guardrails',
       description:
-        'PoC で終わらせず、型安全・境界バリデーション・テスト・保守自動化まで見据えて「本番で動き続けるコード」を書きます。',
+        'Claude CodeやCursorで実装スピードを極限まで高めつつ、認証認可・例外処理・自動テスト・ドキュメント化で「本番で壊れない基盤」を守り抜きます。',
     },
     {
-      title: '非同期・ドキュメント駆動で自走',
-      subtitle: 'Async Ownership',
+      title: '協業による技術深化と事業貢献',
+      subtitle: 'Scale & Collaboration',
       description:
-        'フルリモート環境でも設計判断や検証結果をドキュメント化し、先回りで課題を完了までやり切る開発スタイルを徹底しています。',
+        '少人数環境で0→1をやり切ったからこそ、経験豊富なエンジニアとの協業を通じて大規模負荷対策やアーキテクチャ設計を学び、事業の持続的成長に貢献します。',
     },
   ] satisfies PhilosophyItem[],
   skills: [
     {
-      category: 'AI / LLM・エージェント',
+      category: 'フロントエンド・言語',
       items: [
-        'RAGアーキテクチャ設計',
-        'Azure OpenAI',
-        'Model Context Protocol (MCP)',
-        'プロンプト評価・検証',
-        'Zod Structured Outputs',
+        'TypeScript (4〜5年)',
+        'Python (3〜4年)',
+        'React / Next.js (App Router)',
+        'Astro / Vite',
+        'Tailwind CSS',
+        'Vue.js / Nuxt.js',
       ],
     },
     {
-      category: 'フロントエンド・バックエンド',
-      items: ['TypeScript', 'Next.js (App Router)', 'React', 'Node.js', 'Python', 'Tailwind CSS'],
+      category: '生成AI・バックエンド',
+      items: [
+        'Node.js / Express',
+        'Azure OpenAI (Responses API)',
+        'Amazon Bedrock (Claude / Nova)',
+        'RAG / マルチモーダル / Graph RAG',
+        'Model Context Protocol (MCP)',
+        'Claude Code / Cursor',
+        'Zod / OAuth 2.0 (PKCE)',
+      ],
     },
     {
-      category: 'クラウド・インフラ・運用',
+      category: 'クラウド・DB・テスト / CI',
       items: [
-        'Microsoft Azure',
-        'AWS',
-        'Cloudflare Workers',
-        'GitHub Actions (CI/CD)',
-        'ドキュメント駆動開発',
+        'Microsoft Azure (Functions / Durable / Cosmos DB / Entra ID)',
+        'AWS (Bedrock / Amplify / Cognito)',
+        'Cloudflare (Workers / D1 / R2)',
+        'Google Cloud (Cloud Run Jobs / Firestore)',
+        'Terraform',
+        'PostgreSQL / Supabase / MongoDB',
+        'Playwright / Vitest / GitHub Actions',
       ],
     },
   ] satisfies SkillGroup[],
   certifications: [
     {
-      name: 'AWS Certified Machine Learning - Specialty',
+      name: 'AWS Certified Machine Learning – Specialty',
       provider: 'AWS',
       validUntil: '2027-11-05',
     },
@@ -149,16 +318,16 @@ export const PROFILE = {
       validUntil: '2027-09-27',
     },
     {
-      name: 'Microsoft Certified: Azure AI Engineer Associate',
-      provider: 'Microsoft Azure',
-      validUntil: '2026-12-13（更新予定）',
+      name: '実用英語技能検定 2級',
+      provider: '日本英語検定協会',
+      validUntil: '期限なし',
     },
   ] satisfies CertificationItem[],
   workStyle: {
-    availability: '2027年4月1日 入社可能（正社員 / フルリモート希望）',
-    location: '熊本県拠点（フルリモート希望・月1回程度の福岡/県内出社は相談可）',
-    schedule: '平日 8:00〜16:00 ＋ 19:00〜20:00（計8時間）またはフルフレックス',
+    availability: '2027年4月1日 入社希望（正社員 / フルリモート）',
+    location: '熊本県玉名市在住（完全フルリモート希望・オンボーディング等の出社は相談可）',
+    schedule: 'フルフレックス制（コアタイム16時まで）または裁量労働制希望',
     scheduleNote:
-      '地域陸上クラブのメインコーチ活動のため平日16:00〜19:00は離席しますが、朝〜夕方と夜間で安定した8時間稼働を確保し、Slack・GitHub・ドキュメントベースの非同期開発で高い生産性を維持します。',
+      '2027年4月より地域中学校陸上部のメインコーチに就任するため、平日16:00〜19:00のうち2時間程度の中抜けをいただきます。7:00〜16:00を中心に空き時間や19:00以降等で実働8時間を確保し、日中の同期連携とドキュメントベースの非同期共有で高い生産性と成果にコミットします。',
   },
 } as const;
